@@ -1,0 +1,170 @@
+{
+  "ventana": 24,
+  "horizonte": 3,
+  "columnas_csv": [
+    "fecha_hora",
+    "no2",
+    "no",
+    "o3",
+    "temperatura",
+    "humedad",
+    "precipitacion",
+    "presion",
+    "viento_vel",
+    "viento_dir",
+    "radiacion"
+  ],
+  "columnas_secuencia": [
+    "no2",
+    "no",
+    "o3",
+    "temperatura",
+    "humedad",
+    "precipitacion",
+    "presion",
+    "viento_vel",
+    "viento_sin",
+    "viento_cos",
+    "radiacion"
+  ],
+  "columnas_calendario": [
+    "hora_sin",
+    "hora_cos",
+    "diasem_sin",
+    "diasem_cos",
+    "fin_semana",
+    "mes_sin",
+    "mes_cos"
+  ],
+  "estaciones": [
+    {
+      "codigo": 8,
+      "nombre": "Escuelas Aguirre",
+      "tipo": "UT"
+    },
+    {
+      "codigo": 16,
+      "nombre": "Arturo Soria",
+      "tipo": "UF"
+    },
+    {
+      "codigo": 17,
+      "nombre": "Villaverde",
+      "tipo": "UF"
+    },
+    {
+      "codigo": 18,
+      "nombre": "Farolillo",
+      "tipo": "UF"
+    },
+    {
+      "codigo": 24,
+      "nombre": "Casa de Campo",
+      "tipo": "S"
+    },
+    {
+      "codigo": 27,
+      "nombre": "Barajas Pueblo",
+      "tipo": "UF"
+    },
+    {
+      "codigo": 35,
+      "nombre": "Plaza del Carmen",
+      "tipo": "UF"
+    },
+    {
+      "codigo": 39,
+      "nombre": "Barrio del Pilar",
+      "tipo": "UT"
+    },
+    {
+      "codigo": 49,
+      "nombre": "Parque del Retiro",
+      "tipo": "UF"
+    },
+    {
+      "codigo": 54,
+      "nombre": "Ensanche de Vallecas",
+      "tipo": "UF"
+    },
+    {
+      "codigo": 58,
+      "nombre": "El Pardo",
+      "tipo": "S"
+    },
+    {
+      "codigo": 59,
+      "nombre": "Juan Carlos I",
+      "tipo": "S"
+    },
+    {
+      "codigo": 60,
+      "nombre": "Tres Olivos",
+      "tipo": "UF"
+    }
+  ],
+  "bandas_ica": [
+    {
+      "hasta": 40.0,
+      "nombre": "Buena"
+    },
+    {
+      "hasta": 90.0,
+      "nombre": "Razonablemente buena"
+    },
+    {
+      "hasta": 120.0,
+      "nombre": "Regular"
+    },
+    {
+      "hasta": 230.0,
+      "nombre": "Desfavorable"
+    },
+    {
+      "hasta": 340.0,
+      "nombre": "Muy desfavorable"
+    },
+    {
+      "hasta": 1000.0,
+      "nombre": "Extremadamente desfavorable"
+    }
+  ],
+  "metricas_test": {
+    "muestras": 55305,
+    "modelo": {
+      "mae": [
+        5.002,
+        6.569,
+        7.493
+      ],
+      "rmse": [
+        7.658,
+        10.147,
+        11.357
+      ]
+    },
+    "persistencia": {
+      "mae": [
+        5.674,
+        9.297,
+        12.001
+      ],
+      "rmse": [
+        9.257,
+        14.629,
+        18.294
+      ]
+    },
+    "mejora_mae_pct": [
+      11.8,
+      29.3,
+      37.6
+    ],
+    "acierto_categoria_ica_modelo": 0.905,
+    "acierto_categoria_ica_persistencia": 0.868
+  },
+  "fuentes": {
+    "contaminacion": "Ayuntamiento de Madrid, datos.madrid.es (CC BY 4.0)",
+    "meteorologia": "Open-Meteo Historical Weather API, reanálisis ERA5 (CC BY 4.0)"
+  }
+}

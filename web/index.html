@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vigía NO₂ Madrid</title>
+  <meta name="description" content="Predicción del NO2 a 3 horas en estaciones de Madrid, ejecutada en el navegador con TensorFlow.js">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <!-- TensorFlow.js 4.22.0 (la misma versión con la que se verificó el modelo): copia local en vendor/
+       para que la demo funcione sin internet; si faltara, se carga la misma versión desde el CDN. -->
+  <script src="vendor/tf.min.js"></script>
+  <script>
+    if (!window.tf) document.write('<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"><\/script>');
+  </script>
+  <script src="preprocesado.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <div>
+      <h1>Vigía NO<sub>2</sub> <span class="tenue">Madrid</span></h1>
+      <p class="subtitulo">Predicción del dióxido de nitrógeno en las próximas 3 horas. El modelo se ejecuta en tu navegador.</p>
+    </div>
+    <div class="estado" id="estado" role="status" aria-live="polite">
+      <span class="punto" id="estado-punto"></span>
+      <span id="estado-texto">Cargando modelo…</span>
+      <span class="memoria" title="Tensores vivos en memoria de TensorFlow.js">tensores: <b id="num-tensores">–</b></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="titulo-monitor">
+      <div class="panel-cabecera">
+        <h2 id="titulo-monitor">Monitor en tiempo real</h2>
+        <p class="nota">Reproduce, hora a hora, datos reales de 2024 que el modelo no vio al entrenar.</p>
+      </div>
+
+      <div class="controles">
+        <label>Estación
+          <select id="sel-estacion-monitor"></select>
+        </label>
+        <div class="botones">
+          <button id="btn-reproducir" type="button" disabled>Reproducir</button>
+          <button id="btn-paso" type="button" class="secundario" disabled>+1 hora</button>
+          <button id="btn-reiniciar" type="button" class="secundario" disabled>Reiniciar</button>
+        </div>
+        <label class="velocidad">Velocidad
+          <input id="rng-velocidad" type="range" min="100" max="1500" step="100" value="600" aria-describedby="txt-velocidad">
+          <span id="txt-velocidad" class="tenue">600 ms/hora</span>
+        </label>
+      </div>
+
+      <div class="monitor">
+        <figure class="grafico">
+          <canvas id="grafico" height="300" aria-label="NO2 medido y predicho"></canvas>
+          <figcaption class="leyenda">
+            <span><i class="marca real"></i>NO₂ medido</span>
+            <span><i class="marca pred"></i>predicción a +1 h (hecha una hora antes)</span>
+            <span><i class="marca futuro"></i>próximas 3 h</span>
+          </figcaption>
+        </figure>
+        <aside class="lateral">
+          <p class="etiqueta">Hora actual</p>
+          <p class="reloj" id="txt-hora">–</p>
+          <p class="etiqueta">NO₂ medido ahora</p>
+          <p class="valor-grande" id="txt-actual">–</p>
+          <div class="predicciones" id="tarjetas-monitor"></div>
+          <dl class="errores">
+            <div><dt>Error medio +1 h (modelo)</dt><dd id="mae-modelo">–</dd></div>
+            <div><dt>Error medio +1 h (persistencia)</dt><dd id="mae-persistencia">–</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-diagnostico">
+      <div class="panel-cabecera">
+        <h2 id="titulo-diagnostico">Diagnóstico con tus datos</h2>
+        <p class="nota">Pega o sube un CSV con las últimas <b id="txt-ventana">24</b> horas. Se valida antes de llegar al modelo.</p>
+      </div>
+      <div class="controles">
+        <label>Estación
+          <select id="sel-estacion-csv"></select>
+        </label>
+        <label class="archivo">Subir CSV
+          <input id="inp-archivo" type="file" accept=".csv,text/csv">
+        </label>
+        <div class="botones">
+          <button id="btn-ejemplo" type="button" class="secundario" disabled>Rellenar con un ejemplo real</button>
+          <button id="btn-analizar" type="button" disabled>Analizar</button>
+        </div>
+      </div>
+      <p class="etiqueta columnas-csv">Columnas del CSV: <code id="txt-columnas"></code></p>
+      <textarea id="txt-csv" aria-label="CSV con las últimas horas" rows="9" spellcheck="false" placeholder="fecha_hora,no2,no,o3,temperatura,humedad,precipitacion,presion,viento_vel,viento_dir,radiacion"></textarea>
+      <div id="errores-csv" class="errores-csv" role="alert" hidden></div>
+      <div id="resultado-csv" class="resultado" hidden>
+        <p class="etiqueta">Predicción a partir de <span id="txt-ultima-hora"></span></p>
+        <div class="predicciones fila" id="tarjetas-csv"></div>
+        <p class="consejo" id="txt-consejo"></p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-modelo">
+      <div class="panel-cabecera">
+        <h2 id="titulo-modelo">El modelo</h2>
+        <p class="nota">Red Keras con dos entradas (últimas horas + calendario y estación), exportada a TensorFlow.js. Error en el periodo de test (julio-diciembre 2024):</p>
+      </div>
+      <div class="tabla-scroll">
+      <table class="tabla" id="tabla-metricas">
+        <thead><tr><th>Horizonte</th><th>MAE modelo</th><th>MAE persistencia</th><th>Mejora</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      </div>
+      <p class="nota">Persistencia = suponer que dentro de h horas habrá el mismo NO₂ que ahora. Categorías según el Índice de Calidad del Aire nacional (BOE-A-2020-10426).</p>
+      <ul class="bandas" id="lista-bandas"></ul>
+    </section>
+  </main>
+
+  <footer class="pie">
+    Datos: Ayuntamiento de Madrid, <a href="https://datos.madrid.es/dataset/201200-0-calidad-aire-horario">Calidad del aire. Datos horarios</a> (CC BY 4.0) ·
+    Meteorología: <a href="https://open-meteo.com/">Open-Meteo</a>, reanálisis ERA5 (CC BY 4.0) ·
+    Proyecto académico, no es un aviso oficial.
+  </footer>
+</body>
+</html>

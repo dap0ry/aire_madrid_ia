@@ -1,0 +1,6 @@
+TF.js 4.22.0 | backend cpu | capas: 15
+Ventanas comparadas: 25
+Máx. diferencia relativa en entradas (JS vs Python): 4.75e-8
+Máx. diferencia en predicción (TF.js vs Keras): 2.29e-5 µg/m3
+Tensores sin liberar tras el bucle: 0
+RESULTADO: OK, TF.js reproduce el modelo de Keras
