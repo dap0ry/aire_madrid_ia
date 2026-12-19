@@ -1,0 +1,14 @@
+estacion,nombre,tipo,media,p95,maximo,pct_huecos
+8,Escuelas Aguirre,UT,30.3,74.0,175.0,0.3
+16,Arturo Soria,UF,23.9,66.0,177.0,0.1
+17,Villaverde,UF,32.7,87.0,196.0,0.3
+18,Farolillo,UF,26.5,69.0,149.0,0.6
+24,Casa de Campo,S,15.6,48.0,104.0,3.1
+27,Barajas Pueblo,UF,30.8,78.0,163.0,0.1
+35,Plaza del Carmen,UF,28.0,66.0,156.0,11.1
+39,Barrio del Pilar,UT,26.7,77.0,186.0,0.8
+49,Parque del Retiro,UF,17.7,52.0,131.0,1.0
+54,Ensanche de Vallecas,UF,28.2,81.0,194.0,0.1
+58,El Pardo,S,12.3,32.0,86.0,0.7
+59,Juan Carlos I,S,21.1,63.0,137.0,1.1
+60,Tres Olivos,UF,20.2,60.0,135.0,1.4

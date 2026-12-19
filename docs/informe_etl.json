@@ -1,0 +1,67 @@
+{
+  "calidad_datos": {
+    "horas_flag_V": 667808,
+    "horas_totales": 228072,
+    "filas_fuera_de_alcance": 65705,
+    "filas_aceptadas": 28274,
+    "horas_flag_N": 10768,
+    "huecos_no_antes": 5724,
+    "huecos_no2_antes": 5723,
+    "huecos_o3_antes": 4961,
+    "huecos_no2_despues": 3645,
+    "huecos_no_despues": 3645,
+    "huecos_o3_despues": 2906
+  },
+  "pca": {
+    "variables": [
+      "no2",
+      "no",
+      "o3",
+      "temperatura",
+      "humedad",
+      "precipitacion",
+      "presion",
+      "viento_vel",
+      "viento_sin",
+      "viento_cos",
+      "radiacion"
+    ],
+    "filas_usadas": 223944,
+    "proporcion_varianza": [
+      0.34,
+      0.1717,
+      0.1174
+    ],
+    "proporcion_acumulada": [
+      0.34,
+      0.5117,
+      0.6291
+    ],
+    "autovalores_correlacion": [
+      3.7404,
+      1.8885,
+      1.2913,
+      0.9705,
+      0.7795,
+      0.646,
+      0.5507,
+      0.4397,
+      0.3658,
+      0.2002,
+      0.1274
+    ],
+    "cargas_componente_1": {
+      "no2": -0.3521,
+      "no": -0.2883,
+      "o3": 0.4687,
+      "temperatura": 0.3991,
+      "humedad": -0.3826,
+      "precipitacion": 0.0073,
+      "presion": -0.1988,
+      "viento_vel": 0.2251,
+      "viento_sin": -0.1283,
+      "viento_cos": -0.229,
+      "radiacion": 0.3294
+    }
+  }
+}
