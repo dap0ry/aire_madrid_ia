@@ -1,0 +1,33 @@
+{
+  "python": "3.12.16",
+  "entorno": "ia_proyecto_final",
+  "sistema": "Darwin 25.6.0 (arm64)",
+  "procesador": "arm",
+  "nucleos": 10,
+  "versiones": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pydantic": "2.14.4",
+    "httpx": "0.29.0",
+    "tenacity": "9.2.1",
+    "tensorflow": "2.22.0",
+    "keras": "3.15.1",
+    "torch": null,
+    "matplotlib": "3.11.2",
+    "pytest": "9.2.0",
+    "mypy": "2.4.1"
+  },
+  "aceleracion": "CPU de Apple M4 (GPU Metal/MPS presente; TensorFlow sin tensorflow-metal entrena en CPU)",
+  "apple_silicon": {
+    "chip": "Apple M4",
+    "mps_hardware": true,
+    "tensorflow_metal": false
+  },
+  "tensorflow": {
+    "gpus": [],
+    "compilado_con_cuda": false,
+    "dispositivo": "CPU"
+  },
+  "torch": null
+}

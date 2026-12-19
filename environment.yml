@@ -1,0 +1,10 @@
+# Entorno Conda del proyecto:  conda env create -f environment.yml
+#                              conda activate ia_proyecto_final
+name: ia_proyecto_final
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -r requirements.txt

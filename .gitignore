@@ -1,0 +1,51 @@
+# --- Entornos virtuales y cachés de Python ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+
+# --- Credenciales y configuración local ---
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# --- Datos pesados: se regeneran con la ingesta + ETL ---
+data/raw/
+data/processed/
+*.csv
+*.parquet
+*.zip
+# ...salvo la muestra pequeña y real que pide el enunciado
+!data/sample_data.parquet
+# ...y los informes y ejemplos (pocos KB) que se citan en la documentación
+!docs/**/*.csv
+
+# --- Pesos y modelos entrenados (se regeneran con el entrenamiento) ---
+/modelos/
+*.h5
+*.keras
+*.pt
+*.pth
+*.ckpt
+/saved_model/
+# El modelo exportado a TF.js (~200 KB) SÍ se versiona: la web lo necesita
+!web/modelo/
+
+# --- Node (solo para la verificación de TF.js, fuera del repo) ---
+node_modules/
+
+# --- Sistema / editores ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

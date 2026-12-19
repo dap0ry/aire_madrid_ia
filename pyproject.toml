@@ -1,0 +1,50 @@
+[project]
+name = "aire_madrid_ia"
+version = "1.0.0"
+description = "Predicción de NO2 a 3 horas en Madrid con datos reales, Keras y TensorFlow.js"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+filterwarnings = [
+    # pandas 3 ya no tiene SettingWithCopyWarning (Copy-on-Write); su sucesor es ChainedAssignmentError
+    "error::pandas.errors.ChainedAssignmentError",
+    "error::pandas.errors.Pandas4Warning",
+    "ignore::DeprecationWarning:tensorflow.*",
+    "ignore::DeprecationWarning:keras.*",
+]
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+fail_under = 85
+exclude_lines = ["pragma: no cover", "if __name__ == .__main__.:"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src", "scripts"]
+strict = true
+warn_unused_ignores = true
+pretty = true
+
+[[tool.mypy.overrides]]
+module = ["keras", "keras.*", "tensorflow", "tensorflow.*", "matplotlib", "matplotlib.*", "torch", "torch.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+# E/W estilo, F errores, B bugs típicos, BLE except genérico, UP sintaxis moderna, SIM simplificaciones, I imports
+select = ["E", "W", "F", "B", "BLE", "UP", "SIM", "I", "PLR2004"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["PLR2004"]
