@@ -1,0 +1,129 @@
+{
+  "config": {
+    "epocas": 40,
+    "tamano_lote": 256,
+    "tasa_aprendizaje": 0.001,
+    "dropout": 0.3,
+    "paciencia": 6,
+    "semilla": 42,
+    "ventana": 24,
+    "horizonte": 3
+  },
+  "estaciones": [
+    8,
+    16,
+    17,
+    18,
+    24,
+    27,
+    35,
+    39,
+    49,
+    54,
+    58,
+    59,
+    60
+  ],
+  "columnas_secuencia": [
+    "no2",
+    "no",
+    "o3",
+    "temperatura",
+    "humedad",
+    "precipitacion",
+    "presion",
+    "viento_vel",
+    "viento_sin",
+    "viento_cos",
+    "radiacion"
+  ],
+  "columnas_calendario": [
+    "hora_sin",
+    "hora_cos",
+    "diasem_sin",
+    "diasem_cos",
+    "fin_semana",
+    "mes_sin",
+    "mes_cos"
+  ],
+  "ventanas": {
+    "train": 106752,
+    "val": 54068,
+    "test": 55305
+  },
+  "epocas_entrenadas": 17,
+  "mejor_epoca": 11,
+  "parametros": 49139,
+  "validacion": {
+    "muestras": 54068,
+    "modelo": {
+      "mae": [
+        4.704,
+        6.168,
+        7.077
+      ],
+      "rmse": [
+        7.076,
+        9.459,
+        10.772
+      ]
+    },
+    "persistencia": {
+      "mae": [
+        5.242,
+        8.542,
+        11.012
+      ],
+      "rmse": [
+        8.508,
+        13.383,
+        16.753
+      ]
+    },
+    "mejora_mae_pct": [
+      10.3,
+      27.8,
+      35.7
+    ],
+    "acierto_categoria_ica_modelo": 0.915,
+    "acierto_categoria_ica_persistencia": 0.878
+  },
+  "test": {
+    "muestras": 55305,
+    "modelo": {
+      "mae": [
+        5.002,
+        6.569,
+        7.493
+      ],
+      "rmse": [
+        7.658,
+        10.147,
+        11.357
+      ]
+    },
+    "persistencia": {
+      "mae": [
+        5.674,
+        9.297,
+        12.001
+      ],
+      "rmse": [
+        9.257,
+        14.629,
+        18.294
+      ]
+    },
+    "mejora_mae_pct": [
+      11.8,
+      29.3,
+      37.6
+    ],
+    "acierto_categoria_ica_modelo": 0.905,
+    "acierto_categoria_ica_persistencia": 0.868
+  },
+  "rutas": {
+    "modelo": "modelos/modelo_no2.keras",
+    "pesos": "modelos/modelo_no2.weights.h5"
+  }
+}
